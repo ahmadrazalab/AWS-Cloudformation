@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'RDS MySQL Free Tier'
+Parameters:
+  DBSubnetGroupName:
+    Type: String
+  DBInstanceClass:
+    Type: String
+    Default: db.t3.micro
+  AllocatedStorage:
+    Type: Number
+    Default: 20
+  Engine:
+    Type: String
+    Default: mysql
+  EngineVersion:
+    Type: String
+    Default: 8.0.33
+  MasterUsername:
+    Type: String
+    Default: admin
+  MasterUserPassword:
+    Type: String
+    Default: LabPassword123
+  DBName:
+    Type: String
+    Default: labdb
+Resources:
+  RDSInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceClass: !Ref DBInstanceClass
+      AllocatedStorage: !Ref AllocatedStorage
+      Engine: !Ref Engine
+      EngineVersion: !Ref EngineVersion
+      MasterUsername: !Ref MasterUsername
+      MasterUserPassword: !Ref MasterUserPassword
+      DBName: !Ref DBName
+      StorageType: gp2
+      PubliclyAccessible: false
+      MultiAZ: false
+      DBSubnetGroupName: !Ref DBSubnetGroupName
+      Tags:
+        - Key: Name
+          Value: LabRDS
+Outputs:
+  RDSInstanceId:
+    Description: RDS Instance Id
+    Value: !Ref RDSInstance

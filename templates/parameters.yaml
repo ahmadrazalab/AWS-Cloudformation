@@ -1,0 +1,45 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Common Parameters for CloudFormation Templates'
+Parameters:
+  VpcCidr:
+    Type: String
+    Default: 10.0.0.0/16
+  PublicSubnetCidrs:
+    Type: List<String>
+    Default: [10.0.1.0/24, 10.0.2.0/24, 10.0.3.0/24]
+  PrivateSubnetCidrs:
+    Type: List<String>
+    Default: [10.0.101.0/24, 10.0.102.0/24, 10.0.103.0/24]
+  DataSubnetCidrs:
+    Type: List<String>
+    Default: [10.0.201.0/24, 10.0.202.0/24, 10.0.203.0/24]
+  ImageId:
+    Type: String
+    Default: ami-0f5ee92e2d63afc18
+  InstanceType:
+    Type: String
+    Default: t2.micro
+  DBInstanceClass:
+    Type: String
+    Default: db.t3.micro
+  AllocatedStorage:
+    Type: Number
+    Default: 20
+  Engine:
+    Type: String
+    Default: mysql
+  EngineVersion:
+    Type: String
+    Default: 8.0.33
+  MasterUsername:
+    Type: String
+    Default: admin
+  MasterUserPassword:
+    Type: String
+    Default: LabPassword123
+  DBName:
+    Type: String
+    Default: labdb
+  BucketName:
+    Type: String
+    Default: lab-s3-bucket

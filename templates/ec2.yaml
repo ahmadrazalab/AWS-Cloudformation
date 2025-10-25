@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'EC2 Instance (Amazon Linux)'
+Parameters:
+  SubnetId:
+    Type: String
+  ImageId:
+    Type: String
+    Default: ami-0f5ee92e2d63afc18
+  InstanceType:
+    Type: String
+    Default: t2.micro
+Resources:
+  EC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      SubnetId: !Ref SubnetId
+      Tags:
+        - Key: Name
+          Value: LabEC2
+Outputs:
+  EC2InstanceId:
+    Description: EC2 Instance Id
+    Value: !Ref EC2Instance
